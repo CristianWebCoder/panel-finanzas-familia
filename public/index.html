@@ -98,7 +98,11 @@
   .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px;
     box-shadow:var(--shadow); backdrop-filter:blur(10px); transition:border-color .25s, transform .25s, background .25s; }
   .card.hoverable:hover { border-color:var(--border-2); background:var(--card-hover); transform:translateY(-3px); }
-  .reveal { opacity:0; }
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .reveal-row { opacity:0; transform:translateX(-10px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal-row.in { opacity:1; transform:none; }
+  .brow .fill, .flow-bar > span, .goal .g-fill { transition:width 1s cubic-bezier(.2,.7,.2,1); }
 
   /* Hero */
   .hero { position:relative; overflow:hidden; }
@@ -222,7 +226,9 @@
 
   @media (prefers-reduced-motion:reduce){
     .ambient::before,.ambient::after{ animation:none; } .spinner{ animation:none; }
-    html{ scroll-behavior:auto; } .reveal{ opacity:1 !important; }
+    html{ scroll-behavior:auto; }
+    .reveal,.reveal-row{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .brow .fill,.flow-bar>span,.goal .g-fill{ transition:none !important; }
   }
 </style>
 </head>
@@ -478,21 +484,28 @@ function movePill(){
 /* ---- Motion ---- */
 function animateIn(){
   movePill();
-  if(!A){ document.querySelectorAll(".reveal,.reveal-row").forEach(e=>e.style.opacity=1); document.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%"); document.querySelectorAll(".countup").forEach(e=>e.textContent=fmtNum(e)); return; }
-  // staggered reveals
-  A({ targets:".reveal", opacity:[0,1], translateY:[18,0], duration:650, delay:A.stagger(70), easing:"easeOutQuart" });
-  A({ targets:".reveal-row", opacity:[0,1], translateX:[-10,0], duration:500, delay:A.stagger(28,{start:150}), easing:"easeOutQuart" });
-  // count-ups
-  document.querySelectorAll(".countup").forEach(el=>{
-    const to=parseFloat(el.dataset.to)||0, dec=el.dataset.dec!==undefined?+el.dataset.dec:2, obj={v:0};
-    A({ targets:obj, v:to, duration:1100, easing:"easeOutExpo", delay:180, update:()=>{ el.textContent=Number(obj.v).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec}); } });
-  });
-  // bars
-  document.querySelectorAll("[data-w]").forEach(el=>{
-    A({ targets:el, width:[0,el.dataset.w+"%"], duration:950, easing:"easeOutQuart", delay:300 });
-  });
+  const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // reveals via CSS class (robust: end state guaranteed even sin frames)
+  document.querySelectorAll(".reveal").forEach((el,i)=> setTimeout(()=>el.classList.add("in"), rm?0:55*i));
+  document.querySelectorAll(".reveal-row").forEach((el,i)=> setTimeout(()=>el.classList.add("in"), rm?0:150+22*i));
+  // bars grow (CSS transition)
+  setTimeout(()=> document.querySelectorAll("[data-w]").forEach(el=> el.style.width=el.dataset.w+"%"), rm?0:260);
+  // count-ups (anime.js si está; siempre deja el número final visible)
+  document.querySelectorAll(".countup").forEach(el=> countUp(el, rm));
+  // safety backstop: nada se queda invisible
+  setTimeout(()=>{
+    document.querySelectorAll(".reveal:not(.in),.reveal-row:not(.in)").forEach(e=>e.classList.add("in"));
+    document.querySelectorAll("[data-w]").forEach(e=>{ if(!e.style.width) e.style.width=e.dataset.w+"%"; });
+  }, 1800);
 }
-function fmtNum(el){ const dec=el.dataset.dec!==undefined?+el.dataset.dec:2; return Number(el.dataset.to||0).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function countUp(el, rm){
+  const to=parseFloat(el.dataset.to)||0, dec=el.dataset.dec!==undefined?+el.dataset.dec:2;
+  const fmt=v=>Number(v).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  el.textContent=fmt(to);            // valor final visible YA (a prueba de fallos)
+  if(rm||!A) return;
+  const obj={v:0};
+  A({ targets:obj, v:to, duration:1050, easing:"easeOutExpo", delay:120, update:()=>{ el.textContent=fmt(obj.v); } });
+}
 
 window.addEventListener("resize", movePill);
 load();
