@@ -193,7 +193,7 @@
 </div>
 
 <script>
-const CATS_INTERNAL = { "💳 Pago de deuda/tarjeta":"deuda", "🎯 Ahorro / Meta":"ahorro", "💵 Retiro de efectivo":"retiro", "📈 Inversión":"inversion", "Inversión":"inversion" };
+const CATS_INTERNAL = { "💳 Pago de deuda/tarjeta":"deuda", "🎯 Ahorro / Meta":"ahorro", "💵 Retiro de efectivo":"retiro", "📈 Inversión":"inversion", "Inversión":"inversion", "🔁 Prueba de trabajo":"prueba" };
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
 const money = (n, dec=2) => Number(n).toLocaleString("es-PE",{minimumFractionDigits:dec, maximumFractionDigits:dec});
 const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -262,13 +262,13 @@ function render(){
   const G = movs.filter(m => !(m.tipo||"").includes("Ingreso"));
   const ingresos = movs.filter(m => (m.tipo||"").includes("Ingreso"));
 
-  const byGroup = { consumo:0, deuda:0, ahorro:0, retiro:0, inversion:0 };
+  const byGroup = { consumo:0, deuda:0, ahorro:0, retiro:0, inversion:0, prueba:0 };
   G.forEach(d => { const g = CATS_INTERNAL[d.cat]; byGroup[g||"consumo"] += (+d.monto||0); });
-  const totalOut = byGroup.consumo + byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion;
+  const totalOut = byGroup.consumo + byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion + byGroup.prueba;
   const totalIng = ingresos.reduce((a,d)=>a+(+d.monto||0),0);
   const sinClas = G.filter(d => d.cat==="❓ Sin clasificar").sort((a,b)=>b.monto-a.monto);
   const sinClasTot = sinClas.reduce((a,d)=>a+(+d.monto||0),0);
-  const interno = byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion;
+  const interno = byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion + byGroup.prueba;
 
   const catMap = {};
   G.filter(d => !CATS_INTERNAL[d.cat]).forEach(d => { catMap[d.cat] = (catMap[d.cat]||0) + (+d.monto||0); });
@@ -284,6 +284,7 @@ function render(){
     { k:"Ahorro / Meta", v:byGroup.ahorro, c:"#6FA8C7", d:"guardado para tus metas" },
     { k:"Inversión", v:byGroup.inversion, c:"#8E7CC3", d:"invertido — construye patrimonio" },
     { k:"Retiro de efectivo", v:byGroup.retiro, c:"#B9BEC6", d:"sacaste plata en efectivo" },
+    { k:"Prueba de trabajo", v:byGroup.prueba, c:"#AAB4C0", d:"billetera de trabajo — se devuelve" },
   ].filter(s => s.v > 0);
 
   const filterBar = `
