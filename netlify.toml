@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  # No hay build: es HTML estático + una función serverless.
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
