@@ -1,444 +1,500 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <title>Misión Familia 2026 — Panel de movimientos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-  @font-face {
-    font-family: 'Manrope';
-    src: url('/fonts/manrope.woff2') format('woff2');
-    font-weight: 200 800;
-    font-display: swap;
-    font-style: normal;
+  @font-face { font-family:'Manrope'; src:url('/fonts/manrope.woff2') format('woff2'); font-weight:200 800; font-display:swap; }
+
+  :root, :root[data-theme="dark"] {
+    --bg:#08090B; --bg-2:#0C0E11;
+    --card:rgba(255,255,255,.035); --card-hover:rgba(255,255,255,.055);
+    --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.14);
+    --ink:#EEF1F5; --ink-2:#98A0AC; --ink-3:#5D6570;
+    --accent:#2DD4A7; --accent-2:#38E0B0; --accent-ink:#053024;
+    --violet:#9A87F5; --amber:#F5B544; --sky:#6FB6E8; --slate:#8892A0;
+    --glow-a:rgba(45,212,167,.18); --glow-b:rgba(154,135,245,.14);
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 40px -12px rgba(0,0,0,.6);
+    --radius:20px; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg:#F4F5F3; --bg-2:#ECEEEA;
+    --card:rgba(255,255,255,.9); --card-hover:#FFFFFF;
+    --border:rgba(20,22,20,.08); --border-2:rgba(20,22,20,.16);
+    --ink:#161917; --ink-2:#5A625C; --ink-3:#949A94;
+    --accent:#12876A; --accent-2:#0F7359; --accent-ink:#FFFFFF;
+    --violet:#6E5BD6; --amber:#B07D1E; --sky:#3E82B5; --slate:#7A828C;
+    --glow-a:rgba(45,212,167,.12); --glow-b:rgba(154,135,245,.10);
+    --shadow:0 1px 2px rgba(20,40,30,.04), 0 12px 34px -14px rgba(20,40,30,.18);
   }
 
-  :root {
-    --bg: #FAFAF8;
-    --surface: #FFFFFF;
-    --surface-2: #F3F3EE;
-    --ink: #1A1A17;
-    --ink-2: #5B5B54;
-    --ink-3: #93938A;
-    --line: #EBEBE4;
-    --line-2: #E0E0D8;
-    --accent: #1E7A57;
-    --accent-soft: #E6F1EB;
-    --income: #1E7A57;
-    --expense: #1A1A17;
-    --internal: #8A93A0;
-    --internal-soft: #EDEFF2;
-    --warn: #B07D1E;
-    --warn-soft: #F6EDD9;
-    --radius: 16px;
-    --shadow: 0 1px 2px rgba(26,26,23,.03), 0 6px 20px rgba(26,26,23,.04);
-    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121210; --surface: #1A1A16; --surface-2: #22221C;
-      --ink: #EFEFE7; --ink-2: #ADAD9F; --ink-3: #7C7C71; --line: #2A2A23; --line-2: #35352C;
-      --accent: #4FC79A; --accent-soft: #16281F;
-      --income: #4FC79A; --expense: #EFEFE7; --internal: #99A2B0; --internal-soft: #21252B;
-      --warn: #E0AC4C; --warn-soft: #2C2413;
-      --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.3);
-    }
-  }
-  :root[data-theme="light"]{ --bg:#FAFAF8;--surface:#FFF;--surface-2:#F3F3EE;--ink:#1A1A17;--ink-2:#5B5B54;--ink-3:#93938A;--line:#EBEBE4;--line-2:#E0E0D8;--accent:#1E7A57;--accent-soft:#E6F1EB;--income:#1E7A57;--expense:#1A1A17;--internal:#8A93A0;--internal-soft:#EDEFF2;--warn:#B07D1E;--warn-soft:#F6EDD9;--shadow:0 1px 2px rgba(26,26,23,.03),0 6px 20px rgba(26,26,23,.04); }
-  :root[data-theme="dark"]{ --bg:#121210;--surface:#1A1A16;--surface-2:#22221C;--ink:#EFEFE7;--ink-2:#ADAD9F;--ink-3:#7C7C71;--line:#2A2A23;--line-2:#35352C;--accent:#4FC79A;--accent-soft:#16281F;--income:#4FC79A;--expense:#EFEFE7;--internal:#99A2B0;--internal-soft:#21252B;--warn:#E0AC4C;--warn-soft:#2C2413;--shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.3); }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-weight: 400; line-height: 1.55;
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    font-weight:400; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    min-height:100vh; position:relative;
   }
-  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 20px 80px; }
-  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-  button { font-family: inherit; }
+  /* Ambient background */
+  .ambient { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .ambient::before, .ambient::after {
+    content:""; position:absolute; width:60vw; height:60vw; border-radius:50%;
+    filter:blur(90px); opacity:.9;
+  }
+  .ambient::before { background:radial-gradient(circle,var(--glow-a),transparent 65%); top:-18vw; left:-8vw; animation:drift1 22s ease-in-out infinite alternate; }
+  .ambient::after  { background:radial-gradient(circle,var(--glow-b),transparent 65%); bottom:-22vw; right:-10vw; animation:drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform:translate(8vw,6vh) scale(1.15); } }
+  @keyframes drift2 { to { transform:translate(-7vw,-5vh) scale(1.1); } }
+
+  .wrap { max-width:960px; margin:0 auto; padding:24px 20px 90px; }
+  .num { font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+
+  /* Lucide icon via mask */
+  .ic { display:inline-block; width:1em; height:1em; background:currentColor;
+    -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat;
+    vertical-align:-0.14em; flex:none; }
+
+  /* Top bar */
+  .topbar { position:sticky; top:0; z-index:20; margin:-24px -20px 0; padding:14px 20px;
+    display:flex; align-items:center; gap:12px; backdrop-filter:blur(14px);
+    background:color-mix(in srgb,var(--bg) 72%,transparent); border-bottom:1px solid var(--border); }
+  .brand { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:600; letter-spacing:-.01em; }
+  .brand .logo { width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--violet));
+    display:grid; place-items:center; color:var(--accent-ink); font-size:14px; box-shadow:0 4px 14px -4px var(--glow-a); }
+  .topbar .goalmini { margin-left:auto; display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-2);
+    background:var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:999px; }
+  .topbar .goalmini b { color:var(--ink); font-weight:600; }
+  .topbar .goalmini .ic { color:var(--accent); }
+  .iconbtn { width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--card);
+    color:var(--ink-2); cursor:pointer; display:grid; place-items:center; font-size:16px; transition:.2s; }
+  .iconbtn:hover { color:var(--ink); border-color:var(--border-2); transform:translateY(-1px); }
 
   /* Header */
-  .head { margin-bottom: 26px; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
-  h1 { font-weight: 300; font-size: clamp(30px, 6vw, 46px); line-height: 1.02; margin: 0; letter-spacing: -0.03em; }
-  .head .sub { color: var(--ink-2); font-size: 15px; margin: 12px 0 0; max-width: 54ch; }
-  .head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .ghost { background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 15px; flex: none; display:grid; place-items:center; transition: .15s; }
-  .ghost:hover { color: var(--ink); border-color: var(--ink-3); }
+  .head { margin:34px 0 24px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.2em; font-size:11px; font-weight:600; color:var(--accent); margin:0 0 10px; display:flex; align-items:center; gap:7px; }
+  h1 { font-weight:300; font-size:clamp(32px,6.5vw,52px); line-height:1; margin:0; letter-spacing:-.035em; }
+  h1 b { font-weight:600; }
+  .head .sub { color:var(--ink-2); font-size:15px; margin:14px 0 0; max-width:52ch; }
 
-  /* Filter bar */
-  .filter { display: flex; align-items: center; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
-  .seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
-  .seg button { border: none; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: .15s; white-space: nowrap; }
-  .seg button:hover { color: var(--ink); }
-  .seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
-  .range-lbl { font-size: 13px; color: var(--ink-3); margin-left: auto; }
-  .custom-dates { display: none; gap: 8px; align-items: center; width: 100%; margin-top: 4px; }
-  .custom-dates.show { display: flex; flex-wrap: wrap; }
-  .custom-dates input { font-family: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); }
-  .custom-dates span { color: var(--ink-3); font-size: 13px; }
-  @media (max-width: 560px){ .seg { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } .range-lbl{ display:none; } }
+  /* Filter */
+  .filter { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .seg { display:inline-flex; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:4px; gap:2px; position:relative; }
+  .seg button { border:none; background:transparent; color:var(--ink-2); font-size:13px; font-weight:500; padding:8px 15px;
+    border-radius:10px; cursor:pointer; transition:color .2s; white-space:nowrap; display:flex; align-items:center; gap:7px; position:relative; z-index:1; }
+  .seg button:hover { color:var(--ink); }
+  .seg button.on { color:var(--ink); }
+  .seg .pill { position:absolute; top:4px; bottom:4px; border-radius:10px; background:var(--card-hover);
+    border:1px solid var(--border-2); box-shadow:var(--shadow); z-index:0; transition:transform .35s cubic-bezier(.34,1.3,.5,1), width .35s cubic-bezier(.34,1.3,.5,1); }
+  .range-lbl { font-size:12.5px; color:var(--ink-3); margin-left:auto; display:flex; align-items:center; gap:6px; }
+  .custom-dates { display:none; gap:8px; align-items:center; width:100%; }
+  .custom-dates.show { display:flex; flex-wrap:wrap; }
+  .custom-dates input { font-family:inherit; font-size:13px; padding:9px 12px; border:1px solid var(--border); border-radius:11px; background:var(--card); color:var(--ink); color-scheme:dark; }
+  :root[data-theme="light"] .custom-dates input { color-scheme:light; }
+  .custom-dates span { color:var(--ink-3); font-size:13px; }
+  @media (max-width:560px){ .seg { width:100%; overflow-x:auto; scrollbar-width:none; } .seg::-webkit-scrollbar{display:none;} .range-lbl{ display:none; } }
 
-  /* Hero summary */
-  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); margin-top: 8px; }
-  .hero .lead { font-size: 14px; color: var(--ink-2); margin: 0 0 6px; }
-  .hero .big { font-weight: 300; font-size: clamp(38px, 9vw, 60px); line-height: 1; letter-spacing: -0.035em; margin: 0; }
-  .hero .big .cur { font-size: 0.5em; color: var(--ink-3); font-weight: 400; margin-right: 6px; vertical-align: 0.06em; }
-  .hero .cap { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
-  .hero .cap b { color: var(--ink); font-weight: 600; }
+  /* Cards / reveal */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px;
+    box-shadow:var(--shadow); backdrop-filter:blur(10px); transition:border-color .25s, transform .25s, background .25s; }
+  .card.hoverable:hover { border-color:var(--border-2); background:var(--card-hover); transform:translateY(-3px); }
+  .reveal { opacity:0; }
 
-  /* Flow bar */
-  .flow { margin-top: 22px; }
-  .flow-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--bg); }
-  .flow-bar > span { display: block; height: 100%; border-radius: 3px; }
-  .flow-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
-  .flow-legend .it { display: flex; align-items: baseline; gap: 8px; font-size: 13px; }
-  .flow-legend .dot { width: 9px; height: 9px; border-radius: 3px; align-self: center; flex: none; }
-  .flow-legend .nm { color: var(--ink-2); }
-  .flow-legend .amt { color: var(--ink); font-weight: 600; }
-  .flow-legend .desc { color: var(--ink-3); font-size: 12px; }
+  /* Hero */
+  .hero { position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; top:-40%; right:-10%; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle,var(--glow-a),transparent 70%); pointer-events:none; }
+  .hero .lead { font-size:13px; color:var(--ink-2); margin:0 0 8px; display:flex; align-items:center; gap:8px; text-transform:uppercase; letter-spacing:.14em; font-weight:600; }
+  .hero .lead .ic { color:var(--accent); font-size:15px; }
+  .hero .big { font-weight:250; font-size:clamp(44px,11vw,74px); line-height:.95; letter-spacing:-.04em; margin:0; }
+  .hero .big .cur { font-size:.42em; color:var(--ink-3); font-weight:400; margin-right:8px; vertical-align:.14em; }
+  .hero .cap { font-size:14.5px; color:var(--ink-2); margin:16px 0 0; line-height:1.65; }
+  .hero .cap b { color:var(--ink); font-weight:600; }
 
-  /* Stat row */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-  @media (max-width: 640px){ .stats { grid-template-columns: 1fr; } }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
-  .stat .k { font-size: 12.5px; color: var(--ink-2); font-weight: 500; display: flex; align-items: center; gap: 7px; }
-  .stat .k .sw { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .stat .v { font-weight: 300; font-size: 27px; letter-spacing: -0.02em; margin: 10px 0 3px; }
-  .stat .v .cur { font-size: 0.6em; color: var(--ink-3); margin-right: 3px; }
-  .stat .d { font-size: 12.5px; color: var(--ink-3); }
+  /* Flow */
+  .flow { margin-top:24px; }
+  .flow-bar { display:flex; height:14px; border-radius:999px; overflow:hidden; gap:3px; }
+  .flow-bar > span { display:block; height:100%; border-radius:4px; width:0; }
+  .flow-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px 18px; margin-top:20px; }
+  .flow-legend .it { display:flex; gap:10px; align-items:flex-start; }
+  .flow-legend .dot { width:10px; height:10px; border-radius:4px; margin-top:5px; flex:none; }
+  .flow-legend .amt { font-weight:600; color:var(--ink); font-size:14px; }
+  .flow-legend .nm { color:var(--ink-2); font-size:13px; }
+  .flow-legend .desc { color:var(--ink-3); font-size:11.5px; margin-top:1px; }
 
-  /* Sections */
-  .section { margin-top: 40px; }
-  .section > h2 { font-size: 17px; font-weight: 600; margin: 0 0 3px; letter-spacing: -0.01em; }
-  .section > .note { font-size: 13px; color: var(--ink-3); margin: 0 0 18px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .stats{ grid-template-columns:1fr; } }
+  .stat { position:relative; overflow:hidden; }
+  .stat .k { font-size:12.5px; color:var(--ink-2); font-weight:500; display:flex; align-items:center; gap:9px; }
+  .stat .k .chip-ic { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-size:15px; background:var(--card-hover); border:1px solid var(--border); }
+  .stat .v { font-weight:300; font-size:30px; letter-spacing:-.025em; margin:14px 0 4px; }
+  .stat .v .cur { font-size:.55em; color:var(--ink-3); margin-right:4px; }
+  .stat .d { font-size:12px; color:var(--ink-3); }
 
-  /* Bars */
-  .bars { display: flex; flex-direction: column; gap: 14px; }
-  .brow { display: grid; grid-template-columns: 1fr; gap: 6px; }
-  .brow .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .brow .lbl { font-size: 13.5px; color: var(--ink); }
-  .brow .val { font-size: 13px; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
-  .brow .track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-  .brow .fill { height: 100%; border-radius: 999px; background: var(--accent); min-width: 4px; transition: width .4s cubic-bezier(.4,0,.2,1); }
-  .brow .pct { font-size: 12px; color: var(--ink-3); }
-
-  /* Explainer accordion */
-  details.exp { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-top: 14px; overflow: hidden; }
-  details.exp summary { cursor: pointer; list-style: none; padding: 15px 20px; font-size: 14px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 10px; }
-  details.exp summary::-webkit-details-marker { display: none; }
-  details.exp summary .chev { margin-left: auto; color: var(--ink-3); transition: transform .2s; }
-  details.exp[open] summary .chev { transform: rotate(180deg); }
-  details.exp .body { padding: 0 20px 20px; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
-  details.exp .body b { color: var(--ink); }
-  details.exp .body p { margin: 0 0 10px; }
-  details.exp .body p:last-child { margin: 0; }
-
-  /* Movement list */
-  .mlist { display: flex; flex-direction: column; }
-  .mrow { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; }
-  .mrow:first-child { border-top: none; }
-  .mrow .m-main { min-width: 0; }
-  .mrow .m-desc { font-size: 14px; color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mrow .m-meta { font-size: 12px; color: var(--ink-3); margin-top: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .chip { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-weight: 500; white-space: nowrap; }
-  .mrow .m-amt { font-size: 15px; font-weight: 500; white-space: nowrap; text-align: right; }
-  .m-amt.pos { color: var(--income); }
-  .more-btn { margin-top: 16px; width: 100%; background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); padding: 11px; border-radius: 12px; cursor: pointer; font-size: 13.5px; font-weight: 500; transition: .15s; }
-  .more-btn:hover { color: var(--ink); border-color: var(--ink-3); }
-
-  /* Pending */
-  .pend .mrow .m-amt { color: var(--warn); }
+  /* Goal card */
+  .goal { background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card));
+    border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border)); margin-top:14px; }
+  .goal .g-top { display:flex; align-items:center; gap:12px; }
+  .goal .g-ic { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:var(--accent-ink); display:grid; place-items:center; font-size:20px; box-shadow:0 6px 20px -6px var(--glow-a); flex:none; }
+  .goal h3 { margin:0; font-size:15.5px; font-weight:600; }
+  .goal .g-sub { font-size:12.5px; color:var(--ink-2); margin-top:2px; }
+  .goal .g-days { margin-left:auto; text-align:right; }
+  .goal .g-days .n { font-weight:300; font-size:34px; line-height:1; letter-spacing:-.03em; color:var(--accent); }
+  .goal .g-days .l { font-size:11px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.1em; }
+  .goal .g-prog { margin-top:18px; }
+  .goal .g-track { height:9px; border-radius:999px; background:color-mix(in srgb,var(--ink-3) 25%,transparent); overflow:hidden; }
+  .goal .g-fill { height:100%; border-radius:999px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); box-shadow:0 0 14px -2px var(--glow-a); }
+  .goal .g-nums { display:flex; justify-content:space-between; margin-top:9px; font-size:12.5px; }
+  .goal .g-nums .now { color:var(--ink); font-weight:600; }
+  .goal .g-nums .tgt { color:var(--ink-3); }
+  .goal .g-dates { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .goal .g-date { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-2); background:var(--card); border:1px solid var(--border); padding:8px 12px; border-radius:11px; }
+  .goal .g-date b { color:var(--ink); }
+  .goal .g-date .ic { color:var(--accent); }
 
   /* Callout */
-  .callout { display: flex; gap: 13px; border-radius: 14px; padding: 16px 18px; align-items: flex-start; margin-top: 14px; border: 1px solid var(--line); background: var(--surface); }
-  .callout.income { background: var(--accent-soft); border-color: transparent; }
-  .callout .ic { font-size: 18px; line-height: 1.3; flex: none; }
-  .callout h4 { margin: 0 0 3px; font-size: 14px; font-weight: 600; }
-  .callout p { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .callout { display:flex; gap:13px; border-radius:16px; padding:17px 20px; align-items:flex-start; margin-top:14px; border:1px solid var(--border); background:var(--card); }
+  .callout.income { background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--card)),var(--card)); border-color:color-mix(in srgb,var(--accent) 26%,var(--border)); }
+  .callout .cico { color:var(--accent); font-size:19px; margin-top:1px; }
+  .callout h4 { margin:0 0 3px; font-size:14px; font-weight:600; }
+  .callout p { margin:0; font-size:13px; color:var(--ink-2); }
+
+  /* Accordion */
+  details.exp { border:1px solid var(--border); border-radius:16px; background:var(--card); margin-top:14px; overflow:hidden; }
+  details.exp summary { cursor:pointer; list-style:none; padding:16px 20px; font-size:14px; font-weight:500; display:flex; align-items:center; gap:11px; }
+  details.exp summary::-webkit-details-marker{ display:none; }
+  details.exp summary .qi { color:var(--accent); font-size:16px; }
+  details.exp summary .chev { margin-left:auto; color:var(--ink-3); transition:transform .3s; }
+  details.exp[open] summary .chev { transform:rotate(180deg); }
+  details.exp .body { padding:0 20px 20px; font-size:13.5px; color:var(--ink-2); line-height:1.7; }
+  details.exp .body b { color:var(--ink); }
+  details.exp .body p { margin:0 0 10px; } details.exp .body p:last-child{ margin:0; }
+
+  /* Sections */
+  .section { margin-top:44px; }
+  .section > h2 { font-size:18px; font-weight:600; margin:0 0 4px; letter-spacing:-.015em; display:flex; align-items:center; gap:10px; }
+  .section > h2 .hi { color:var(--accent); font-size:18px; }
+  .section > h2 .cnt { color:var(--ink-3); font-weight:400; font-size:15px; }
+  .section > .note { font-size:13px; color:var(--ink-3); margin:0 0 18px; }
+
+  /* Bars */
+  .bars { display:flex; flex-direction:column; gap:16px; }
+  .brow { display:flex; flex-direction:column; gap:7px; }
+  .brow .top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .brow .lbl { font-size:13.5px; color:var(--ink); }
+  .brow .val { font-size:13px; color:var(--ink-2); font-weight:600; white-space:nowrap; }
+  .brow .val .pct { color:var(--ink-3); font-weight:400; }
+  .brow .track { height:9px; background:color-mix(in srgb,var(--ink-3) 20%,transparent); border-radius:999px; overflow:hidden; }
+  .brow .fill { height:100%; border-radius:999px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); }
+
+  /* Movement list */
+  .mlist { display:flex; flex-direction:column; }
+  .mrow { display:flex; gap:14px; padding:15px 0; border-top:1px solid var(--border); align-items:center; }
+  .mrow:first-child { border-top:none; }
+  .mrow .mi { width:38px; height:38px; border-radius:11px; background:var(--card-hover); border:1px solid var(--border); display:grid; place-items:center; font-size:16px; flex:none; }
+  .mrow .mm { min-width:0; flex:1; }
+  .mrow .md { font-size:14px; color:var(--ink); font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mrow .mt { font-size:12px; color:var(--ink-3); margin-top:3px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .chip { font-size:11.5px; padding:2px 9px; border-radius:999px; background:var(--card-hover); border:1px solid var(--border); color:var(--ink-2); font-weight:500; white-space:nowrap; }
+  .mrow .ma { font-size:15px; font-weight:500; white-space:nowrap; display:flex; align-items:center; gap:4px; }
+  .ma.pos { color:var(--accent); } .ma .ic { font-size:13px; opacity:.7; }
+  .more-btn { margin-top:18px; width:100%; background:var(--card); border:1px solid var(--border); color:var(--ink-2); padding:12px; border-radius:13px; cursor:pointer; font-size:13.5px; font-weight:500; transition:.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .more-btn:hover { color:var(--ink); border-color:var(--border-2); }
+
+  footer { margin-top:50px; padding-top:24px; border-top:1px solid var(--border); color:var(--ink-3); font-size:12.5px; line-height:1.7; }
+  footer b { color:var(--ink-2); }
+  .upd { margin-top:14px; display:flex; align-items:center; gap:7px; }
 
   /* States */
-  .state { text-align: center; padding: 90px 20px; color: var(--ink-2); }
-  .spinner { width: 30px; height: 30px; border: 2.5px solid var(--line-2); border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 18px; animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ .spinner{ animation: none; } .brow .fill{ transition: none; } }
-  .box { max-width: 400px; margin: 0 auto; text-align: left; }
-  .box .pw-in { width: 100%; padding: 13px 15px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 15px; font-family: inherit; margin-top: 4px; }
-  .box .pw-in:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-  .pw-btn { margin-top: 12px; width: 100%; background: var(--accent); color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .err { color: #C0392B; font-size: 13px; margin-top: 10px; }
+  .state { text-align:center; padding:100px 20px; color:var(--ink-2); }
+  .spinner { width:34px; height:34px; border:2.5px solid var(--border); border-top-color:var(--accent); border-radius:50%; margin:0 auto 20px; animation:spin 1s linear infinite; }
+  @keyframes spin { to{ transform:rotate(360deg);} }
+  .box { max-width:400px; margin:0 auto; text-align:left; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; backdrop-filter:blur(10px); }
+  .box .lk { width:44px; height:44px; border-radius:13px; background:linear-gradient(135deg,var(--accent),var(--violet)); color:var(--accent-ink); display:grid; place-items:center; font-size:20px; margin-bottom:14px; }
+  .box h3 { margin:0 0 6px; font-weight:600; }
+  .pw-in { width:100%; padding:13px 15px; border:1px solid var(--border-2); border-radius:12px; background:var(--bg-2); color:var(--ink); font-size:15px; font-family:inherit; margin-top:6px; }
+  .pw-in:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+  .pw-btn { margin-top:12px; width:100%; background:var(--accent); color:var(--accent-ink); border:none; padding:13px; border-radius:12px; font-size:15px; font-weight:600; cursor:pointer; transition:.2s; }
+  .pw-btn:hover { background:var(--accent-2); }
+  .err { color:#F87171; font-size:13px; margin-top:10px; }
 
-  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; line-height: 1.7; }
-  footer b { color: var(--ink-2); }
-  .upd { margin-top: 30px; text-align: center; font-size: 12px; color: var(--ink-3); }
+  @media (prefers-reduced-motion:reduce){
+    .ambient::before,.ambient::after{ animation:none; } .spinner{ animation:none; }
+    html{ scroll-behavior:auto; } .reveal{ opacity:1 !important; }
+  }
 </style>
 </head>
 <body>
+<div class="ambient"></div>
 <div class="wrap">
-  <div class="head">
-    <div class="head-top">
-      <div>
-        <p class="eyebrow">Misión Familia 2026</p>
-        <h1>Panel de movimientos</h1>
-      </div>
-      <button class="ghost" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
-    </div>
-    <p class="sub">En vivo desde tu Notion. Aquí ves, claro y simple, en qué se va tu dinero.</p>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Misión Familia 2026</div>
+    <div class="goalmini" id="goalmini" style="display:none"></div>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Cambiar tema"><span class="ic" style="--i:url('/icons/moon.svg')"></span></button>
   </div>
   <div id="app">
     <div class="state"><div class="spinner"></div>Leyendo tus movimientos…</div>
   </div>
 </div>
 
+<script src="/js/anime.min.js"></script>
 <script>
 const CATS_INTERNAL = { "💳 Pago de deuda/tarjeta":"deuda", "🎯 Ahorro / Meta":"ahorro", "💵 Retiro de efectivo":"retiro", "📈 Inversión":"inversion", "Inversión":"inversion", "🔁 Prueba de trabajo":"prueba" };
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
-const money = (n, dec=2) => Number(n).toLocaleString("es-PE",{minimumFractionDigits:dec, maximumFractionDigits:dec});
+const GOAL = { saved:15000, cuota:3000, target:18000, abono:"2026-08-04", califica:"2026-08-05" };
+
+const money = (n,dec=2) => Number(n).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec});
 const esc = s => String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const dstr = s => s ? s.slice(0,10) : "";
 const fmtd = s => { if(!s) return "—"; const [y,m,d]=dstr(s).split("-"); return (+d)+" "+MESES[+m-1]; };
-const catColor = c => c==="❓ Sin clasificar" ? "var(--warn)" : c==="🎰 Apuestas" ? "#C0563C" : "var(--accent)";
+const icon = (n,cls="") => `<span class="ic ${cls}" style="--i:url('/icons/${n}.svg')"></span>`;
+const catColor = c => c==="❓ Sin clasificar" ? "var(--amber)" : "var(--accent)";
+const daysTo = iso => { const t=new Date(iso+"T00:00:00"); const now=new Date(); now.setHours(0,0,0,0); return Math.round((t-now)/864e5); };
 
-let ALL = [];
-let STATE = { range: "all", from: null, to: null, showAllMovs: false };
-
+let ALL=[], STATE={ range:"all", from:null, to:null, showAll:false };
+const A = (window.anime) || null;
 const root = document.documentElement;
-document.getElementById("themeBtn").onclick = () => {
-  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light");
-  root.setAttribute("data-theme", cur==="dark" ? "light":"dark");
-};
 
-/* ---------- Data loading + auth ---------- */
+function setTheme(t){ root.setAttribute("data-theme",t); localStorage.setItem("panelTheme",t);
+  document.querySelector("#themeBtn .ic").style.setProperty("--i", `url('/icons/${t==="dark"?"moon":"sun"}.svg')`); }
+setTheme(localStorage.getItem("panelTheme")||"dark");
+document.getElementById("themeBtn").onclick = () => setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
+
+/* ---- Load + auth ---- */
 function load(){
-  const key = sessionStorage.getItem("panelKey") || "";
+  const key = sessionStorage.getItem("panelKey")||"";
   document.getElementById("app").innerHTML = `<div class="state"><div class="spinner"></div>Leyendo tus movimientos…</div>`;
-  fetch("/api/movimientos", { headers: key ? {"x-panel-key": key} : {} })
-    .then(async r => { const j = await r.json(); if(!r.ok || j.error){ j._s = r.status; throw j; } return j; })
-    .then(j => { ALL = (j.movimientos||[]).filter(m => m && m.f); window.__updated = j.updated; render(); })
-    .catch(j => { if(j && (j.error==="auth" || j._s===401)) askPassword(true); else showError(j); });
+  fetch("/api/movimientos",{ headers: key?{"x-panel-key":key}:{} })
+    .then(async r=>{ const j=await r.json(); if(!r.ok||j.error){ j._s=r.status; throw j; } return j; })
+    .then(j=>{ ALL=(j.movimientos||[]).filter(m=>m&&m.f); window.__updated=j.updated; render(); })
+    .catch(j=>{ if(j&&(j.error==="auth"||j._s===401)) askPassword(true); else showError(j); });
 }
 function askPassword(wrong){
-  document.getElementById("app").innerHTML = `
-    <div class="state"><div class="box">
-      <h3 style="margin:0 0 6px;font-weight:600">🔒 Panel privado</h3>
-      <p style="margin:0 0 14px;font-size:14px;color:var(--ink-2)">Ingresa tu contraseña para ver tus finanzas.</p>
-      <input class="pw-in" id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" />
-      <button class="pw-btn" id="pwBtn" type="button">Entrar</button>
-      ${wrong?'<p class="err">Contraseña incorrecta, intenta de nuevo.</p>':''}
-    </div></div>`;
-  const inp = document.getElementById("pw"), go = () => { sessionStorage.setItem("panelKey", inp.value); load(); };
-  document.getElementById("pwBtn").onclick = go;
-  inp.onkeydown = e => { if(e.key==="Enter") go(); };
-  inp.focus();
+  document.getElementById("goalmini").style.display="none";
+  document.getElementById("app").innerHTML = `<div class="state"><div class="box">
+    <div class="lk">${icon("lock")}</div>
+    <h3>Panel privado</h3>
+    <p style="margin:0 0 14px;font-size:14px;color:var(--ink-2)">Ingresa tu contraseña para ver tus finanzas.</p>
+    <input class="pw-in" id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" />
+    <button class="pw-btn" id="pwBtn" type="button">Entrar</button>
+    ${wrong?'<p class="err">Contraseña incorrecta, intenta de nuevo.</p>':''}
+  </div></div>`;
+  const inp=document.getElementById("pw"), go=()=>{ sessionStorage.setItem("panelKey",inp.value); load(); };
+  document.getElementById("pwBtn").onclick=go; inp.onkeydown=e=>{ if(e.key==="Enter") go(); }; inp.focus();
 }
 function showError(j){
-  const msg = (j && j.mensaje) ? j.mensaje : "No pude conectar con Notion.";
-  document.getElementById("app").innerHTML = `
-    <div class="state"><div class="box" style="border:1px solid var(--line);border-radius:14px;padding:22px">
-      <h3 style="margin:0 0 8px;font-weight:600">😕 ${esc(msg)}</h3>
-      <p style="margin:0;font-size:13.5px;color:var(--ink-2)">Revisa que en Netlify esté <b>NOTION_TOKEN</b> y que la base esté compartida con tu integración de Notion.</p>
-    </div></div>`;
+  const msg=(j&&j.mensaje)?j.mensaje:"No pude conectar con Notion.";
+  document.getElementById("app").innerHTML=`<div class="state"><div class="box">
+    <div class="lk" style="background:linear-gradient(135deg,var(--amber),#E0762B)">${icon("alert-triangle")}</div>
+    <h3>${esc(msg)}</h3>
+    <p style="margin:0;font-size:13.5px;color:var(--ink-2)">Revisa que en Netlify esté <b>NOTION_TOKEN</b> y que la base esté compartida con tu integración.</p>
+  </div></div>`;
 }
 
-/* ---------- Date filtering ---------- */
-function todayISO(){ const d = new Date(); return d.toISOString().slice(0,10); }
-function minusDays(n){ const d = new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
-function inRange(fs){
-  const d = dstr(fs);
+/* ---- Date filter ---- */
+function minusDays(n){ const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function inRange(fs){ const d=dstr(fs);
   if(STATE.range==="all") return true;
-  if(STATE.range==="7") return d >= minusDays(6);
-  if(STATE.range==="28") return d >= minusDays(27);
-  if(STATE.range==="month"){ return d.slice(0,7) === todayISO().slice(0,7); }
-  if(STATE.range==="custom"){ const a = STATE.from||"0000-00-00", b = STATE.to||"9999-99-99"; return d >= a && d <= b; }
+  if(STATE.range==="7") return d>=minusDays(6);
+  if(STATE.range==="28") return d>=minusDays(27);
+  if(STATE.range==="month") return d.slice(0,7)===todayISO().slice(0,7);
+  if(STATE.range==="custom") return d>=(STATE.from||"0000-00-00") && d<=(STATE.to||"9999-99-99");
   return true;
 }
-const RANGE_LABELS = { all:"Todo el historial", "7":"Últimos 7 días", "28":"Últimos 28 días", month:"Este mes", custom:"Rango personalizado" };
+const RLBL={ all:"Todo el historial","7":"Últimos 7 días","28":"Últimos 28 días",month:"Este mes",custom:"Rango personalizado" };
+const RANGES=[["all","Todo",""],["month","Mes","calendar"],["28","28d",""],["7","7d",""],["custom","Rango","sliders-horizontal"]];
 
-/* ---------- Render ---------- */
+/* ---- Render ---- */
 function render(){
-  const movs = ALL.filter(m => inRange(m.f)).sort((a,b)=> dstr(a.f) < dstr(b.f) ? 1 : -1);
-  const G = movs.filter(m => !(m.tipo||"").includes("Ingreso"));
-  const ingresos = movs.filter(m => (m.tipo||"").includes("Ingreso"));
-
-  const byGroup = { consumo:0, deuda:0, ahorro:0, retiro:0, inversion:0, prueba:0 };
-  G.forEach(d => { const g = CATS_INTERNAL[d.cat]; byGroup[g||"consumo"] += (+d.monto||0); });
-  const totalOut = byGroup.consumo + byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion + byGroup.prueba;
+  const movs = ALL.filter(m=>inRange(m.f)).sort((a,b)=> dstr(a.f)<dstr(b.f)?1:-1);
+  const G = movs.filter(m=>!(m.tipo||"").includes("Ingreso"));
+  const ingresos = movs.filter(m=>(m.tipo||"").includes("Ingreso"));
+  const bg = {consumo:0,deuda:0,ahorro:0,retiro:0,inversion:0,prueba:0};
+  G.forEach(d=>{ const g=CATS_INTERNAL[d.cat]; bg[g||"consumo"]+=(+d.monto||0); });
+  const totalOut = bg.consumo+bg.deuda+bg.ahorro+bg.retiro+bg.inversion+bg.prueba;
+  const interno = bg.deuda+bg.ahorro+bg.retiro+bg.inversion+bg.prueba;
   const totalIng = ingresos.reduce((a,d)=>a+(+d.monto||0),0);
-  const sinClas = G.filter(d => d.cat==="❓ Sin clasificar").sort((a,b)=>b.monto-a.monto);
-  const sinClasTot = sinClas.reduce((a,d)=>a+(+d.monto||0),0);
-  const interno = byGroup.deuda + byGroup.ahorro + byGroup.retiro + byGroup.inversion + byGroup.prueba;
 
-  const catMap = {};
-  G.filter(d => !CATS_INTERNAL[d.cat]).forEach(d => { catMap[d.cat] = (catMap[d.cat]||0) + (+d.monto||0); });
+  const catMap={}; G.filter(d=>!CATS_INTERNAL[d.cat]).forEach(d=>{ catMap[d.cat]=(catMap[d.cat]||0)+(+d.monto||0); });
   const cats = Object.entries(catMap).sort((a,b)=>b[1]-a[1]);
-  const maxCat = cats.length ? cats[0][1] : 1;
-
-  const dates = movs.map(m => dstr(m.f)).sort();
+  const maxCat = cats.length?cats[0][1]:1;
+  const dates = movs.map(m=>dstr(m.f)).sort();
   const periodo = dates.length ? `${fmtd(dates[0])} – ${fmtd(dates[dates.length-1])}` : "—";
 
-  const flow = [
-    { k:"Gasto real", v:byGroup.consumo, c:"var(--accent)", d:"comida, transporte, servicios…" },
-    { k:"Pago de deuda/tarjeta", v:byGroup.deuda, c:"var(--internal)", d:"pagar lo que ya debías" },
-    { k:"Ahorro / Meta", v:byGroup.ahorro, c:"#6FA8C7", d:"guardado para tus metas" },
-    { k:"Inversión", v:byGroup.inversion, c:"#8E7CC3", d:"invertido — construye patrimonio" },
-    { k:"Retiro de efectivo", v:byGroup.retiro, c:"#B9BEC6", d:"sacaste plata en efectivo" },
-    { k:"Prueba de trabajo", v:byGroup.prueba, c:"#AAB4C0", d:"billetera de trabajo — se devuelve" },
-  ].filter(s => s.v > 0);
+  const flow=[
+    {k:"Gasto real",v:bg.consumo,c:"var(--accent)",d:"comida, transporte, servicios…"},
+    {k:"Pago de deuda",v:bg.deuda,c:"var(--slate)",d:"pagar lo que ya debías"},
+    {k:"Ahorro / Meta",v:bg.ahorro,c:"var(--sky)",d:"guardado para tus metas"},
+    {k:"Inversión",v:bg.inversion,c:"var(--violet)",d:"construye patrimonio"},
+    {k:"Retiro de efectivo",v:bg.retiro,c:"#B9BEC6",d:"efectivo a la mano"},
+    {k:"Prueba de trabajo",v:bg.prueba,c:"#7C8BA0",d:"billetera de trabajo — se devuelve"},
+  ].filter(s=>s.v>0);
 
-  const filterBar = `
-    <div class="filter">
-      <div class="seg" id="seg">
-        ${[["all","Todo"],["month","Este mes"],["28","28 días"],["7","7 días"],["custom","📅 Rango"]]
-          .map(([v,l])=>`<button data-r="${v}" class="${STATE.range===v?'on':''}">${l}</button>`).join("")}
-      </div>
-      <span class="range-lbl">${RANGE_LABELS[STATE.range]} · ${periodo}</span>
-      <div class="custom-dates ${STATE.range==='custom'?'show':''}" id="cd">
-        <span>Desde</span><input type="date" id="fFrom" value="${STATE.from||''}" />
-        <span>hasta</span><input type="date" id="fTo" value="${STATE.to||''}" />
-      </div>
-    </div>`;
+  // goal
+  const dAbono=daysTo(GOAL.abono), dCal=daysTo(GOAL.califica);
+  const goalPct=Math.min(GOAL.saved/GOAL.target*100,100);
+  const goalMini=document.getElementById("goalmini");
+  goalMini.style.display="flex";
+  goalMini.innerHTML = `${icon("home")} <span>Casa BBVA: <b>${dAbono>=0?`faltan ${dAbono}d`:"¡hoy/ya!"}</b></span>`;
 
   if(!movs.length){
-    document.getElementById("app").innerHTML = filterBar +
-      `<div class="state" style="padding:60px 20px">No hay movimientos en este rango de fechas.</div>`;
-    wireFilter();
-    return;
+    document.getElementById("app").innerHTML = header() + filterBar(periodo) +
+      `<div class="state" style="padding:70px 20px">No hay movimientos en este rango.</div>`;
+    wireFilter(); return;
   }
 
   const incomeBlock = ingresos.length ? `
-    <div class="callout income">
-      <div class="ic">💚</div>
-      <div><h4>Ingresos del periodo: S/ ${money(totalIng)}</h4>
-      <p>Balance frente a tu gasto real: <b>S/ ${money(totalIng - byGroup.consumo)}</b>.</p></div>
-    </div>` : `
-    <div class="callout">
-      <div class="ic">💡</div>
-      <div><h4>Aún no hay ingresos en este periodo</h4>
-      <p>Cuando registres tu sueldo, aquí verás tu balance (lo que entra menos lo que gastas).</p></div>
-    </div>`;
+    <div class="callout income reveal"><span class="cico ic" style="--i:url('/icons/sparkles.svg')"></span>
+    <div><h4>Ingresos del periodo: S/ ${money(totalIng)}</h4>
+    <p>Balance frente a tu gasto real: <b>S/ ${money(totalIng-bg.consumo)}</b>.</p></div></div>` : `
+    <div class="callout reveal"><span class="cico ic" style="--i:url('/icons/help-circle.svg')"></span>
+    <div><h4>Aún no hay ingresos en este periodo</h4>
+    <p>Cuando entre tu sueldo verás tu balance (lo que entra menos lo que gastas).</p></div></div>`;
 
   document.getElementById("app").innerHTML = `
-    ${filterBar}
+    ${header()}
+    ${filterBar(periodo)}
 
-    <div class="hero">
-      <p class="lead">Tu gasto real en este periodo</p>
-      <p class="big num"><span class="cur">S/</span>${money(byGroup.consumo)}</p>
-      <p class="cap">De tus cuentas salieron <b>S/ ${money(totalOut)}</b>, pero <b>S/ ${money(interno)}</b> fue solo mover plata (pagar tarjeta, ahorrar, invertir, sacar efectivo). Tu gasto real de vivir fue <b>S/ ${money(byGroup.consumo)}</b>.</p>
+    <div class="card hero reveal">
+      <p class="lead">${icon("wallet")} Tu gasto real en este periodo</p>
+      <p class="big num"><span class="cur">S/</span><span class="countup" data-to="${bg.consumo}">0.00</span></p>
+      <p class="cap">De tus cuentas salieron <b>S/ ${money(totalOut)}</b>, pero <b>S/ ${money(interno)}</b> fue solo mover plata (pagar tarjeta, ahorrar, invertir, sacar efectivo). Tu gasto real de vivir fue <b>S/ ${money(bg.consumo)}</b>.</p>
       <div class="flow">
-        <div class="flow-bar">
-          ${flow.map(s=>`<span style="width:${(s.v/totalOut*100).toFixed(2)}%;background:${s.c}"></span>`).join("")}
-        </div>
-        <div class="flow-legend">
-          ${flow.map(s=>`<div class="it"><span class="dot" style="background:${s.c}"></span><span><span class="amt num">S/ ${money(s.v,0)}</span> <span class="nm">${s.k}</span><br><span class="desc">${s.d}</span></span></div>`).join("")}
-        </div>
+        <div class="flow-bar">${flow.map(s=>`<span data-w="${(s.v/totalOut*100).toFixed(2)}" style="background:${s.c}"></span>`).join("")}</div>
+        <div class="flow-legend">${flow.map(s=>`<div class="it"><span class="dot" style="background:${s.c}"></span><div><div class="amt num">S/ ${money(s.v,0)}</div><div class="nm">${s.k}</div><div class="desc">${s.d}</div></div></div>`).join("")}</div>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat">
-        <div class="k"><span class="sw" style="background:var(--accent)"></span>Gasto real</div>
-        <div class="v num"><span class="cur">S/</span>${money(byGroup.consumo)}</div>
-        <div class="d">Lo que gastaste en vivir</div>
-      </div>
-      <div class="stat">
-        <div class="k"><span class="sw" style="background:var(--internal)"></span>Mover plata</div>
-        <div class="v num"><span class="cur">S/</span>${money(interno)}</div>
-        <div class="d">No es gasto: deuda, ahorro, inversión, retiros</div>
-      </div>
-      <div class="stat">
-        <div class="k"><span class="sw" style="background:var(--warn)"></span>Por clasificar</div>
-        <div class="v num"><span class="cur">S/</span>${money(sinClasTot)}</div>
-        <div class="d">${sinClas.length} movimiento${sinClas.length===1?'':'s'} sin saber qué fue</div>
-      </div>
+      ${statCard("wallet","Gasto real",bg.consumo,"Lo que gastaste en vivir")}
+      ${statCard("repeat","Mover plata",interno,"Deuda, ahorro, inversión, retiros")}
+      ${ingresos.length ? statCard("trending-up","Ingresos",totalIng,"Lo que entró") : statCard("banknote","Movimientos",G.length,"Registros del periodo",true)}
     </div>
 
+    ${goalCard(dAbono,dCal,goalPct)}
     ${incomeBlock}
 
-    <details class="exp">
-      <summary>¿Qué significan estos números? <span class="chev">⌄</span></summary>
+    <details class="exp reveal"><summary><span class="qi ic" style="--i:url('/icons/help-circle.svg')"></span>¿Qué significan estos números?<span class="chev ic" style="--i:url('/icons/chevron-down.svg')"></span></summary>
       <div class="body">
-        <p><b>Gasto real</b> es lo que de verdad consumiste: comida, taxis, servicios, antojos. Es el número que importa para tu día a día.</p>
-        <p><b>Mover plata</b> no es gasto nuevo: es pagar tu tarjeta (deuda vieja), pasar dinero a tu ahorro, o sacar efectivo. Por eso lo separamos, para que tu gasto no se vea inflado.</p>
-        <p><b>Por clasificar</b> son pagos a personas (Yape/Plin) donde el correo no dijo qué compraste. Ábrelos en Notion y anota qué fueron.</p>
-      </div>
-    </details>
+        <p><b>Gasto real</b> es lo que de verdad consumiste: comida, taxis, servicios, antojos. El número que importa para tu día a día.</p>
+        <p><b>Mover plata</b> no es gasto nuevo: pagar tarjeta (deuda vieja), pasar a tu ahorro o inversión, o sacar efectivo. Por eso lo separamos, para que tu gasto no se vea inflado.</p>
+      </div></details>
 
-    <div class="section">
-      <h2>¿En qué gastaste de verdad?</h2>
-      <p class="note">Solo tu gasto real, ordenado de mayor a menor. Total: S/ ${money(byGroup.consumo)}</p>
-      <div class="card">
-        <div class="bars">
-          ${cats.map(([c,v])=>`
-            <div class="brow">
-              <div class="top"><span class="lbl">${c}</span><span class="val num">S/ ${money(v)} <span class="pct">· ${(v/byGroup.consumo*100).toFixed(0)}%</span></span></div>
-              <div class="track"><div class="fill" style="width:${Math.max(v/maxCat*100,3).toFixed(1)}%;background:${catColor(c)}"></div></div>
-            </div>`).join("")}
-        </div>
+    <div class="section reveal">
+      <h2><span class="hi ic" style="--i:url('/icons/receipt.svg')"></span>¿En qué gastaste de verdad?</h2>
+      <p class="note">Solo tu gasto real, de mayor a menor · Total S/ ${money(bg.consumo)}</p>
+      <div class="card"><div class="bars">
+        ${cats.map(([c,v])=>`<div class="brow"><div class="top"><span class="lbl">${c}</span><span class="val num">S/ ${money(v)} <span class="pct">· ${(v/bg.consumo*100).toFixed(0)}%</span></span></div><div class="track"><div class="fill" data-w="${Math.max(v/maxCat*100,3).toFixed(1)}" style="background:${catColor(c)}"></div></div></div>`).join("")}
+      </div></div>
+    </div>
+
+    <div class="section reveal">
+      <h2><span class="hi ic" style="--i:url('/icons/receipt.svg')"></span>Todos los movimientos <span class="cnt">· ${movs.length}</span></h2>
+      <p class="note">En vivo desde Notion · del más reciente al más antiguo</p>
+      <div class="card"><div class="mlist" id="mlist">${renderMovs(movs)}</div>
+        ${movs.length>7?`<button class="more-btn" id="moreBtn">${STATE.showAll?"Ver menos":`Ver todos (${movs.length})`} ${icon("chevron-down")}</button>`:""}
       </div>
     </div>
 
-    ${sinClas.length ? `
-    <div class="section">
-      <h2>Por clasificar <span style="color:var(--warn)">· ${sinClas.length}</span></h2>
-      <p class="note">Aquí tú sabes qué fue. Ábrelos en Notion y completa el campo 🔍 Detalle real.</p>
-      <div class="card pend">
-        <div class="mlist">
-          ${sinClas.map(d=>`
-            <div class="mrow"><div class="m-main">
-              <div class="m-desc">${esc(d.desc)}</div>
-              <div class="m-meta">${fmtd(d.f)}${d.det?` · ${esc(d.det)}`:''}</div>
-            </div><div class="m-amt">S/ ${money(d.monto)}</div></div>`).join("")}
-        </div>
-      </div>
-    </div>` : ''}
+    <footer class="reveal">
+      <b>Cómo leer este panel · </b>Los pagos de tarjeta pueden repetir compras ya registradas con Yape/Plin — revisa que no cuentes doble.
+      <div class="upd">${icon("repeat")} Última lectura: ${window.__updated?new Date(window.__updated).toLocaleString("es-PE"):"—"}</div>
+    </footer>`;
 
-    <div class="section">
-      <h2>Todos los movimientos <span style="color:var(--ink-3)">· ${movs.length}</span></h2>
-      <p class="note">En vivo desde Notion. Del más reciente al más antiguo.</p>
-      <div class="card">
-        <div class="mlist" id="mlist">
-          ${renderMovs(movs)}
-        </div>
-        ${movs.length > 8 ? `<button class="more-btn" id="moreBtn">${STATE.showAllMovs ? 'Ver menos' : `Ver todos (${movs.length})`}</button>` : ''}
-      </div>
-    </div>
-
-    <footer>
-      <b>Cómo leer este panel · </b>Los pagos de tarjeta pueden repetir compras que ya registraste con Yape/Plin — revisa que no cuentes doble.
-      Recarga la página para ver lo último de Notion.
-      <div class="upd">Última lectura: ${window.__updated ? new Date(window.__updated).toLocaleString("es-PE") : "—"}</div>
-    </footer>
-  `;
   wireFilter();
-  const mb = document.getElementById("moreBtn");
-  if(mb) mb.onclick = () => { STATE.showAllMovs = !STATE.showAllMovs; render(); };
+  const mb=document.getElementById("moreBtn"); if(mb) mb.onclick=()=>{ STATE.showAll=!STATE.showAll; render(); };
+  animateIn();
 }
 
+function header(){ return `<div class="head">
+  <p class="eyebrow">${icon("sparkles")} Finanzas en pareja</p>
+  <h1>Panel de <b>movimientos</b></h1>
+  <p class="sub">En vivo desde tu Notion. Aquí ves, claro y bonito, en qué se va tu dinero.</p>
+</div>`; }
+
+function filterBar(periodo){ return `<div class="filter">
+  <div class="seg" id="seg"><span class="pill" id="pill"></span>
+    ${RANGES.map(([v,l,ic])=>`<button data-r="${v}" class="${STATE.range===v?'on':''}">${ic?icon(ic):""}${l}</button>`).join("")}
+  </div>
+  <span class="range-lbl">${icon("calendar")} ${RLBL[STATE.range]} · ${periodo}</span>
+  <div class="custom-dates ${STATE.range==='custom'?'show':''}" id="cd">
+    <span>Desde</span><input type="date" id="fFrom" value="${STATE.from||''}" />
+    <span>hasta</span><input type="date" id="fTo" value="${STATE.to||''}" />
+  </div></div>`; }
+
+function statCard(ic,k,v,d,isCount){ return `<div class="card hoverable stat reveal">
+  <div class="k"><span class="chip-ic ic" style="--i:url('/icons/${ic}.svg')"></span>${k}</div>
+  <div class="v num">${isCount?'':'<span class="cur">S/</span>'}<span class="countup" data-to="${v}" data-dec="${isCount?0:2}">0</span></div>
+  <div class="d">${d}</div></div>`; }
+
+function goalCard(dAbono,dCal,pct){ return `<div class="card goal reveal">
+  <div class="g-top">
+    <div class="g-ic ic" style="--i:url('/icons/home.svg')"></div>
+    <div><h3>Meta: casa propia 🏠</h3><div class="g-sub">Ahorro vivienda BBVA · última cuota para calificar</div></div>
+    <div class="g-days"><div class="n num"><span class="countup" data-to="${Math.max(dAbono,0)}" data-dec="0">0</span></div><div class="l">${dAbono>=0?'días p/ abono':'¡es hoy!'}</div></div>
+  </div>
+  <div class="g-prog">
+    <div class="g-track"><div class="g-fill" data-w="${pct.toFixed(1)}"></div></div>
+    <div class="g-nums"><span class="now">S/ ${money(GOAL.saved,0)} ahorrados</span><span class="tgt">meta S/ ${money(GOAL.target,0)}</span></div>
+  </div>
+  <div class="g-dates">
+    <div class="g-date">${icon("piggy-bank")} <span><b>4 ago</b> · último abono S/ ${money(GOAL.cuota,0)}</span></div>
+    <div class="g-date">${icon("target")} <span><b>5 ago</b> · ir al BBVA a calificar</span></div>
+  </div></div>`; }
+
 function renderMovs(movs){
-  const list = STATE.showAllMovs ? movs : movs.slice(0, 8);
+  const list = STATE.showAll?movs:movs.slice(0,7);
   return list.map(d=>{
-    const pos = (d.tipo||"").includes("Ingreso");
-    return `<div class="mrow"><div class="m-main">
-      <div class="m-desc">${esc(d.desc)}</div>
-      <div class="m-meta">${fmtd(d.f)} <span class="chip" style="color:${pos?'var(--income)':catColor(d.cat)}">${esc(d.cat||'—')}</span>${d.det?` · ${esc(d.det)}`:''}</div>
-    </div><div class="m-amt ${pos?'pos':''}">${pos?'+':''}S/ ${money(d.monto)}</div></div>`;
+    const pos=(d.tipo||"").includes("Ingreso");
+    const emoji=(d.cat||"").trim().split(" ")[0] || "•";
+    return `<div class="mrow reveal-row"><div class="mi">${emoji}</div>
+      <div class="mm"><div class="md">${esc(d.desc)}</div>
+      <div class="mt">${fmtd(d.f)} <span class="chip">${esc(d.cat||'—')}</span>${d.det?` · ${esc(d.det)}`:''}</div></div>
+      <div class="ma ${pos?'pos':''}">${pos?icon("arrow-up-right"):''}${pos?'+':''}S/ ${money(d.monto)}</div></div>`;
   }).join("");
 }
 
+/* ---- Filter wiring + pill ---- */
 function wireFilter(){
-  const seg = document.getElementById("seg");
-  if(seg) seg.querySelectorAll("button").forEach(b => b.onclick = () => {
-    STATE.range = b.dataset.r; STATE.showAllMovs = false;
-    if(STATE.range==="custom"){ if(!STATE.from) STATE.from = ALL.length ? dstr(ALL.map(m=>dstr(m.f)).sort()[0]) : ""; if(!STATE.to) STATE.to = todayISO(); }
+  const seg=document.getElementById("seg");
+  if(seg){ seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    STATE.range=b.dataset.r; STATE.showAll=false;
+    if(STATE.range==="custom"){ if(!STATE.from) STATE.from=ALL.length?dstr(ALL.map(m=>dstr(m.f)).sort()[0]):""; if(!STATE.to) STATE.to=todayISO(); }
     render();
-  });
-  const ff = document.getElementById("fFrom"), ft = document.getElementById("fTo");
-  if(ff) ff.onchange = () => { STATE.from = ff.value; render(); };
-  if(ft) ft.onchange = () => { STATE.to = ft.value; render(); };
+  }); movePill(); }
+  const ff=document.getElementById("fFrom"), ft=document.getElementById("fTo");
+  if(ff) ff.onchange=()=>{ STATE.from=ff.value; render(); };
+  if(ft) ft.onchange=()=>{ STATE.to=ft.value; render(); };
+}
+function movePill(){
+  const seg=document.getElementById("seg"); if(!seg) return;
+  const on=seg.querySelector("button.on"), pill=document.getElementById("pill");
+  if(on&&pill){ pill.style.width=on.offsetWidth+"px"; pill.style.transform=`translateX(${on.offsetLeft-4}px)`; }
 }
 
+/* ---- Motion ---- */
+function animateIn(){
+  movePill();
+  if(!A){ document.querySelectorAll(".reveal,.reveal-row").forEach(e=>e.style.opacity=1); document.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%"); document.querySelectorAll(".countup").forEach(e=>e.textContent=fmtNum(e)); return; }
+  // staggered reveals
+  A({ targets:".reveal", opacity:[0,1], translateY:[18,0], duration:650, delay:A.stagger(70), easing:"easeOutQuart" });
+  A({ targets:".reveal-row", opacity:[0,1], translateX:[-10,0], duration:500, delay:A.stagger(28,{start:150}), easing:"easeOutQuart" });
+  // count-ups
+  document.querySelectorAll(".countup").forEach(el=>{
+    const to=parseFloat(el.dataset.to)||0, dec=el.dataset.dec!==undefined?+el.dataset.dec:2, obj={v:0};
+    A({ targets:obj, v:to, duration:1100, easing:"easeOutExpo", delay:180, update:()=>{ el.textContent=Number(obj.v).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec}); } });
+  });
+  // bars
+  document.querySelectorAll("[data-w]").forEach(el=>{
+    A({ targets:el, width:[0,el.dataset.w+"%"], duration:950, easing:"easeOutQuart", delay:300 });
+  });
+}
+function fmtNum(el){ const dec=el.dataset.dec!==undefined?+el.dataset.dec:2; return Number(el.dataset.to||0).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+
+window.addEventListener("resize", movePill);
 load();
 </script>
 </body>
